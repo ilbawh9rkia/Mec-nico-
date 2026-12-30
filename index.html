@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Mechanic Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AI Mechanic Vision</h1>
+  <span id="estado" role="status">Cámara apagada</span>
+</header>
+
+<main>
+  <div class="visor">
+    <video id="video" autoplay playsinline muted></video>
+    <p id="aviso">Toca “Iniciar cámara”</p>
+  </div>
+  <div class="botones">
+    <button id="iniciar">Iniciar cámara</button>
+    <button id="cambiar" disabled>Cambiar cámara</button>
+    <button id="pausar" disabled>Pausar</button>
+    <button id="capturar" disabled>Capturar foto</button>
+    <button id="analizar" disabled class="principal">Analizar pieza</button>
+    <button disabled>Modo VR (pendiente)</button>
+  </div>
+
+  <section id="galeria" hidden>
+    <h2>Última captura</h2>
+    <img id="foto" alt="Foto capturada">
+    <a id="descargar" download="pieza.jpg">Guardar foto</a>
+  </section>
+
+  <section>
+    <h2>Información de la pieza</h2>
+    <select id="pieza" aria-label="Elegir pieza"><option value="">Elige una pieza…</option></select>
+    <div id="ficha">Sin pieza seleccionada.</div>
+  </section>
+
+  <section>
+    <h2>Asistente mecánico</h2>
+    <div id="chat" aria-live="polite"></div>
+    <form id="form">
+      <input id="texto" placeholder="Ej: ¿cómo desmonto la batería?" autocomplete="off">
+      <button>Enviar</button>
+    </form>
+  </section>
+</main>
+<script src="asistente.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
